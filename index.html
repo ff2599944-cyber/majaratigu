@@ -297,7 +297,7 @@ body{font-family:"Cairo","Tajawal",Tahoma,Arial,sans-serif}
 </div>
 <div class="card"><h2>اختر مربعاً</h2><p class="muted">اضغط أي مربع في المزرعة لزراعته أو متابعة نموه أو بيع محصوله.</p><div id="plotinfo" class="muted">لم يتم اختيار مربع بعد</div></div></section>
 <section id="settings" class="screen"><div class="heading">الإعدادات</div><div class="card"><div class="row"><div class="face">🧑‍🚀</div><div style="flex:1"><b id="settingsname">Sōnd</b><div class="muted">المستوى 20.5 · <span id="settingsstars">27</span> نجمة</div></div><button class="btn soft" style="width:auto" onclick="openProfile()">تعديل</button></div></div><div class="card" id="settingslist"></div></section>
-<section id="customstore" class="screen"><div class="heading">متجر الإعدادات والثيمات</div><div class="sub">اشترِ الملصقات والألوان والإطارات وخلفيات الملف الشخصي بالنجوم</div><div class="shop-balance"><span>رصيدك</span><b>⭐ <span id="customStars">27</span> نجمة</b></div><div class="tabrow" id="customTabs"><button class="sel" onclick="renderCustomStore('الكل',this)">الكل</button><button onclick="renderCustomStore('الملصقات',this)">الملصقات</button><button onclick="renderCustomStore('الإطارات',this)">الإطارات</button></div><div class="custom-grid" id="customGrid"></div><p class="notice">الشراء والتفعيل تجريبيان ومحفوظان على هذا الجهاز فقط في هذه النسخة.</p></section>
+<section id="customstore" class="screen"><div class="heading">متجر الإعدادات والثيمات</div><div class="sub">اشترِ الملصقات والألوان والإطارات وخلفيات الملف الشخصي بالنجوم</div><div class="shop-balance"><span>رصيدك</span><b>⭐ <span id="customStars">27</span> نجمة</b></div><div class="tabrow" id="customTabs"><button class="sel" onclick="renderCustomStore('الكل',this)">الكل</button><button onclick="renderCustomStore('الملصقات',this)">الملصقات</button><button onclick="renderCustomStore('الإطارات',this)">الإطارات</button><button onclick="renderCustomStore('الألوان',this)">الألوان</button><button onclick="renderCustomStore('الثيمات',this)">الثيمات</button></div><div class="custom-grid" id="customGrid"></div><p class="notice">الشراء والتفعيل تجريبيان ومحفوظان على هذا الجهاز فقط في هذه النسخة.</p></section>
 <section id="exams" class="screen"><div class="heading">مجرة الاختبارات</div><div class="sub">أسئلة الوزاري والملازم وامتحانات شهرية</div><div class="grid" id="examgrid"></div></section>
 <section id="achievements" class="screen">
 <div class="heading">إنجازاتي</div>
@@ -888,14 +888,14 @@ function sellCrop(i){
 drawPlots();
 
 let profileName='Sōnd',profileBio='خل يومك يحسب لك';
-document.getElementById('settingslist').innerHTML=[['👤','الملف الشخصي','تعديل الاسم والصورة'],['🛍️','متجر الإعدادات','ملصقات وألوان وثيمات مدفوعة بالنجوم'],['🔔','التنبيهات','تذكيرات الدراسة والفعاليات'],['🎨','المظهر','الألوان والإطارات'],['🔒','الخصوصية والحساب','إدارة الحساب'],['❔','المساعدة والدعم','مركز المساعدة'],['ℹ️','حول التطبيق','معلومات مجرتي']].map(x=>`<div class="rankitem" onclick="settingAction('${x[1]}')"><span style="font-size:23px">${x[0]}</span><div class="who">${x[1]}<small>${x[2]}</small></div>‹</div>`).join('');
-function settingAction(s){if(s==='الملف الشخصي'){openProfile();return}if(s==='متجر الإعدادات'||s==='المظهر'){go('customstore');renderCustomStore('الكل');updateAchievements();return}showModal(`<h2>${s}</h2><p class="muted">إعداد ${s} التجريبي</p><button class="btn" onclick="closeModal()">حسناً</button>`)}
+document.getElementById('settingslist').innerHTML=[['👤','الملف الشخصي','تعديل الاسم والصورة'],['🛍️','المتجر','ملصقات وألوان وإطارات وثيمات بالنجوم'],['🔔','التنبيهات','تذكيرات الدراسة والفعاليات'],['🔒','الخصوصية والحساب','إدارة الحساب'],['❔','المساعدة والدعم','مركز المساعدة'],['ℹ️','حول التطبيق','معلومات مجرتي']].map(x=>`<div class="rankitem" onclick="settingAction('${x[1]}')"><span style="font-size:23px">${x[0]}</span><div class="who">${x[1]}<small>${x[2]}</small></div>‹</div>`).join('');
+function settingAction(s){if(s==='الملف الشخصي'){openProfile();return}if(s==='المتجر'){go('customstore');renderCustomStore('الكل');updateAchievements();return}showModal(`<h2>${s}</h2><p class="muted">إعداد ${s} التجريبي</p><button class="btn" onclick="closeModal()">حسناً</button>`)}
 function openProfile(){showModal(`<h2>تعديل الملف الشخصي</h2><div class="face" style="width:70px;height:70px;margin:8px auto;font-size:34px">${activeProfileSticker||'🧑‍🚀'}${window.mjBadgeHtml?mjBadgeHtml():''}</div><label>اسم المستخدم</label><input class="field" id="editname" value="${profileName}"><label>نبذة تعريفية</label><input class="field" id="editbio" value="${profileBio}"><div class="detail-line">الملصق المفعّل <b>${activeProfileSticker||'بدون ملصق'}</b></div><div class="detail-line">الثيم المفعّل <b>${activeTheme||'الافتراضي'}</b></div><button class="btn" onclick="profileName=document.getElementById('editname').value||'Sōnd';profileBio=document.getElementById('editbio').value;document.getElementById('settingsname').textContent=profileName;updateAchievements();closeModal();toast('تم حفظ الملف الشخصي تجريبياً')">حفظ التعديلات</button><button class="btn soft" style="margin-top:8px" onclick="go('customstore');closeModal()">تخصيص الملف من المتجر</button>`)}
 const customItems=[
  {name:'بدون ملصق (الطبيعي)',cat:'الملصقات',price:0,preview:'☺',desc:'المظهر الطبيعي للملف'},
  {name:'بنوتة',cat:'الملصقات',price:1000,preview:'🎀'}, {name:'فراشة',cat:'الملصقات',price:2000,preview:'🦋'}, {name:'كوكب الأرض',cat:'الملصقات',price:3000,preview:'🌍'}, {name:'سيارة بنفسجية',cat:'الملصقات',price:4000,preview:'🏎️'}, {name:'سيارة سوداء',cat:'الملصقات',price:5000,preview:'🚘'},
- {name:'دارك ويب',cat:'الألوان',price:300,preview:'',bg:'linear-gradient(135deg,#5289f4,#27b6e8)'}, {name:'دارك ويب 2',cat:'الألوان',price:400,preview:'',bg:'linear-gradient(135deg,#b56cf0,#7954df)'}, {name:'البنت العصبية',cat:'الإطارات',price:500,preview:'🌸'}, {name:'الأرنب والثعلب',cat:'الإطارات',price:650,preview:'🐰🦊'}, {name:'فتيات القوة',cat:'الإطارات',price:800,preview:'💖'}, {name:'المحقق كونان',cat:'الإطارات',price:900,preview:'🕵️'}, {name:'قالب بنوتة',cat:'الإطارات',price:1000,preview:'🎀',bg:'linear-gradient(135deg,#ff9acb,#f4c5e6)'}, {name:'قطة',cat:'الإطارات',price:1200,preview:'🐱'},
- {name:'ذهبي ملكي',cat:'الألوان',price:1500,preview:'',bg:'linear-gradient(135deg,#fff0a8,#e9b83d,#fff5c5)'}, {name:'الماس',cat:'الألوان',price:1500,preview:'',bg:'linear-gradient(135deg,#baf4ff,#3bbce9)'}, {name:'فضي ملكي',cat:'الألوان',price:2000,preview:'',bg:'linear-gradient(135deg,#f5f7fa,#aab6c8,#e8edf4)'}, {name:'لؤلؤي',cat:'الألوان',price:2000,preview:'',bg:'linear-gradient(135deg,#f7b7e8,#a7d8ff,#c27cf0)'}, {name:'Neon SS',cat:'الألوان',price:3000,preview:'',bg:'linear-gradient(135deg,#f000b8,#8c26ef,#00c9ff)'}, {name:'عاصفة السمو',cat:'الثيمات',price:3000,preview:'',bg:'linear-gradient(135deg,#8057d8,#f39a32)'}, {name:'بني',cat:'الثيمات',price:3500,preview:'',bg:'linear-gradient(135deg,#b77a52,#74452e)'}, {name:'المجرة',cat:'الثيمات',price:5000,preview:'🌌',bg:'radial-gradient(circle,#7135ad,#100c30)'}, {name:'المجرة 2',cat:'الثيمات',price:10000,preview:'🌠',bg:'radial-gradient(circle,#2862a8,#071329)'}, {name:'الطبيعة',cat:'الثيمات',price:13000,preview:'🌳',bg:'linear-gradient(135deg,#f2b65c,#458c62)'}, {name:'الكواكب',cat:'الثيمات',price:15000,preview:'🪐',bg:'radial-gradient(circle,#e4a04b,#17285d)'}, {name:'Neon',cat:'الثيمات',price:18000,preview:'🌃',bg:'linear-gradient(135deg,#111b63,#d500aa,#08d8ed)'}, {name:'لومبيا',cat:'الثيمات',price:20000,preview:'✨',bg:'radial-gradient(circle,#25d8ed,#12346c,#11152f)'}
+ {name:'دارك ويب',cat:'الألوان',price:0,preview:'',bg:'linear-gradient(135deg,#5289f4,#27b6e8)'}, {name:'دارك ويب 2',cat:'الألوان',price:400,preview:'',bg:'linear-gradient(135deg,#b56cf0,#7954df)'}, {name:'البنت العصبية',cat:'الإطارات',price:0,preview:'🌸'}, {name:'الأرنب والثعلب',cat:'الإطارات',price:650,preview:'🐰🦊'}, {name:'فتيات القوة',cat:'الإطارات',price:800,preview:'💖'}, {name:'المحقق كونان',cat:'الإطارات',price:900,preview:'🕵️'}, {name:'قالب بنوتة',cat:'الإطارات',price:1000,preview:'🎀',bg:'linear-gradient(135deg,#ff9acb,#f4c5e6)'}, {name:'قطة',cat:'الإطارات',price:1200,preview:'🐱'},
+ {name:'ذهبي ملكي',cat:'الألوان',price:1500,preview:'',bg:'linear-gradient(135deg,#fff0a8,#e9b83d,#fff5c5)'}, {name:'الماس',cat:'الألوان',price:1500,preview:'',bg:'linear-gradient(135deg,#baf4ff,#3bbce9)'}, {name:'فضي ملكي',cat:'الألوان',price:2000,preview:'',bg:'linear-gradient(135deg,#f5f7fa,#aab6c8,#e8edf4)'}, {name:'لؤلؤي',cat:'الألوان',price:2000,preview:'',bg:'linear-gradient(135deg,#f7b7e8,#a7d8ff,#c27cf0)'}, {name:'Neon SS',cat:'الألوان',price:3000,preview:'',bg:'linear-gradient(135deg,#f000b8,#8c26ef,#00c9ff)'}, {name:'عاصفة السمو',cat:'الثيمات',price:0,preview:'',bg:'linear-gradient(135deg,#8057d8,#f39a32)'}, {name:'بني',cat:'الثيمات',price:3500,preview:'',bg:'linear-gradient(135deg,#b77a52,#74452e)'}, {name:'المجرة',cat:'الثيمات',price:5000,preview:'🌌',bg:'radial-gradient(circle,#7135ad,#100c30)'}, {name:'المجرة 2',cat:'الثيمات',price:10000,preview:'🌠',bg:'radial-gradient(circle,#2862a8,#071329)'}, {name:'الطبيعة',cat:'الثيمات',price:13000,preview:'🌳',bg:'linear-gradient(135deg,#f2b65c,#458c62)'}, {name:'الكواكب',cat:'الثيمات',price:15000,preview:'🪐',bg:'radial-gradient(circle,#e4a04b,#17285d)'}, {name:'Neon',cat:'الثيمات',price:18000,preview:'🌃',bg:'linear-gradient(135deg,#111b63,#d500aa,#08d8ed)'}, {name:'لومبيا',cat:'الثيمات',price:20000,preview:'✨',bg:'radial-gradient(circle,#25d8ed,#12346c,#11152f)'}
 ];
 const FREE_STORE=false;let ownedCustom=[],activeProfileSticker='☺',activeTheme='';
 function renderCustomStore(category='الكل',button=null){if(button){document.querySelectorAll('#customTabs button').forEach(x=>x.classList.remove('sel'));button.classList.add('sel')}document.getElementById('customStars').textContent=stars;let list=customItems.filter(x=>category==='الكل'||x.cat===category);document.getElementById('customGrid').innerHTML=list.map(x=>{let own=ownedCustom.includes(x.name),preview=x.bg?`<div class="custom-preview" style="background:${x.bg}"></div>`:`<div class="custom-preview ${x.cat==='الثيمات'?'circle':''}">${x.preview}</div>`;return `<div class="custom-item">${preview}<b>${x.name}</b><div class="custom-price">⭐ ${x.price===0?'مجاني':x.price}</div><button class="btn ${own?'owned':'soft'}" onclick="customAction('${x.name}')">${own?(isActive(x)?'مفعّل':'تفعيل'):(x.price===0?'تفعيل الآن':'شراء الآن')}</button></div>`}).join('')}
@@ -920,7 +920,7 @@ const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const mem={};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},
  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const todayKey=()=>new Date().toISOString().slice(0,10);
+const todayKey=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 let TS=store.get('mj_tube',null)||{lectures:{},lists:[{id:'saved',name:'المحفوظات',ids:[]}],subjects:[],teachers:[],notes:[],
  goals:{lectures:3,minutes:60,day:todayKey(),doneL:0,sec:0,rewarded:false},
  set:{topTimer:true,topStyle:'bar',sideTimer:false,sideShape:'piece',autoNext:true},last:null,stats:{teacher:{},subject:{}},hideTimer:false,key:''};
@@ -1987,8 +1987,8 @@ function chEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){ret
 function chHash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return ((h>>>0)%100000)/100000}
 function chBotById(n){return POOL()[n]}
 function chValid(c){return c&&(c.type==='single'||c.type==='group')&&c.bots.every(chBotById)}
-// The cycle resets every day at 12:00 (local time). Returns the next 12:00 after now.
-function chCycleEnd(now){var d=new Date(now);d.setHours(12,0,0,0);if(now>=d.getTime())d.setDate(d.getDate()+1);return d.getTime()}
+// The cycle resets every day at midnight (local time). Returns the next midnight after now.
+function chCycleEnd(now){var d=new Date(now);d.setHours(0,0,0,0);if(now>=d.getTime())d.setDate(d.getDate()+1);return d.getTime()}
 // Minutes a bot studied between t0 and t1. Deterministic per hour, so it stays the same on reload.
 function chBotMin(b,t0,t1){
  return Math.min(window.mjBotStudyMs(b.seed,b.tier,t0,t1)/60000,CH_MAX_MIN);
@@ -2027,7 +2027,7 @@ function chSettle(){
  });
  if(changed)chSave();
 }
-// Shows a popup with the results of finished challenges, then clears them (the 12:00 reset).
+// Shows a popup with the results of finished challenges, then clears them (the midnight reset).
 function chAnnounce(){
  var list=CHS.filter(function(c){return chValid(c)&&c.done&&!c.announced});
  if(!list.length)return;
@@ -2042,7 +2042,7 @@ function chAnnounce(){
 }
 function chCardHTML(c,now){
  var st=chStanding(c,now),max=Math.max.apply(null,st.map(function(r){return r.min}).concat([1]));
- return '<div class="taskbox" style="margin-top:10px"><b>'+chEsc(c.type==='single'?'تحدي فردي':'تحدي جماعي')+'</b> <small class="muted">متبقي '+chLeft(c.endAt)+' (حتى 12:00)</small>'+
+ return '<div class="taskbox" style="margin-top:10px"><b>'+chEsc(c.type==='single'?'تحدي فردي':'تحدي جماعي')+'</b> <small class="muted">متبقي '+chLeft(c.endAt)+' (حتى منتصف الليل)</small>'+
   st.map(function(r){return '<div style="display:flex;justify-content:space-between;margin:6px 0"><span>'+chEsc(r.name)+(r.me?' (أنت)':'')+'</span><b>'+Math.round(r.min)+' د</b></div><div class="progress"><i style="width:'+Math.round(r.min/max*100)+'%"></i></div>'}).join('')+
   '<p class="muted">'+chEsc(chMotive(st,c))+'</p></div>';
 }
@@ -2051,9 +2051,9 @@ function chListHTML(type){
  var now=Date.now();
  return chActive(type).map(function(c){return chCardHTML(c,now)}).join('')||'<p class="muted">ما بدأت هذا التحدي بعد.</p>';
 }
-function chCreatedThisCycle(type){var cyc=chCycleEnd(Date.now());return CHS.some(function(c){return c.type===type&&c.cycleEnd===cyc})}
+function chCreatedThisCycle(type){var cyc=chCycleEnd(Date.now());return CHS.some(function(c){return chValid(c)&&c.type===type&&c.cycleEnd===cyc})}
 function chButton(type,label){
- if(chCreatedThisCycle(type))return '<p class="muted">تم بدء هذا التحدي لهذه الدورة، يتجدد الساعة 12:00.</p>';
+ if(chCreatedThisCycle(type))return '';
  return '<button class="btn" onclick="chCreate(\''+type+'\')">'+label+'</button>';
 }
 function chAvatar(){try{return localStorage.getItem('mj_challenge_avatar')||''}catch(e){return ''}}
@@ -2088,20 +2088,24 @@ function chOpenSingle(){
   var st=chStanding(act,now);
   meH=chStudentMin(act)/60;
   oppH=chBotMin(chBotById(act.bots[0]),act.startAt,Math.min(now,act.endAt))/60;
-  status='<p class="muted" style="text-align:center;margin-top:10px">'+chEsc(chMotive(st,act))+' · متبقي '+chLeft(act.endAt)+' (حتى 12:00)</p>';
+  status='<p class="muted" style="text-align:center;margin-top:10px">'+chEsc(chMotive(st,act))+' · متبقي '+chLeft(act.endAt)+' (حتى منتصف الليل)</p>';
  }
  var av=chAvatar();
  var meInner=av?'<img src="'+av+'" alt="" style="width:100%;height:100%;object-fit:cover">':'🧑‍🚀';
  var oppInner=chPhotoHTML(act?chBotById(act.bots[0]):POOL()[0]);
  var duel='<div style="display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0">'+
-  chCircle(oppInner,'ساعات المنافس: '+oppH.toFixed(1))+
+  chCircle(oppInner,oppH.toFixed(1))+
   '<div style="font-size:46px;flex:0 0 auto">⚔️</div>'+
-  chCircle(meInner,'ساعاتي: '+meH.toFixed(1),'chPickPhoto()')+
+  chCircle(meInner,meH.toFixed(1),'chPickPhoto()')+
   '</div>'+
   '<input type="file" id="chPhotoInput" accept="image/*" style="display:none" onchange="chSetPhoto(this)">';
  var action=act?'':'<div class="taskbox" style="margin-top:8px">'+chButton('single','ابدأ التحدي الفردي')+'</div>';
  showModal('<h2>⚔️ تحدي فردي</h2><p class="muted" style="text-align:center">اضغط دائرتك لاختيار صورتك. الفائز يربح 10 نجوم.</p>'+duel+status+action+
   '<button class="btn soft" style="margin-top:8px" onclick="closeModal()">رجوع</button>');
+}
+function chAskStart(type){
+ if(chActive(type).length){return type==='single'?chOpenSingle():chOpenGroup()}
+ showModal('<h2>⚔️ تحدي فردي</h2><p class="muted" style="text-align:center">هل تريد بدء تحدي فردي؟ الفائز يربح 10 نجوم.</p><div class="taskbox">'+chButton('single','نعم، ابدأ التحدي')+'</div><button class="btn soft" style="margin-top:8px" onclick="closeModal()">إلغاء</button>');
 }
 function chSlot(x,y,inner,boxText,onclick){
  return '<div style="position:absolute;left:'+x+'%;top:'+y+'px;transform:translateX(-50%);width:120px;text-align:center">'+
@@ -2148,7 +2152,7 @@ function chOpenGroup(){
  var mpos=[[50,-10],[18,100],[82,100],[50,230],[18,340],[82,340]];
  var meSlot=chSlot(mpos[meRank||0][0],mpos[meRank||0][1],meInner,'ساعاتي: '+meH.toFixed(1),'chPickPhoto()');
  var board='<div style="position:relative;height:470px;margin:10px 0">'+meSlot+slots+'</div>';
- var status=act?'<p class="muted" style="text-align:center">'+chEsc(chMotive(chStanding(act,now),act))+' · متبقي '+chLeft(act.endAt)+' (حتى 12:00)</p>':'';
+ var status=act?'<p class="muted" style="text-align:center">'+chEsc(chMotive(chStanding(act,now),act))+' · متبقي '+chLeft(act.endAt)+' (حتى منتصف الليل)</p>':'';
  var action=act?'':'<div class="taskbox" style="margin-top:8px">'+chButton('group','إنشاء التحدي الجماعي')+'</div>';
  showModal('<h2>👥 تحدي جماعي</h2><p class="muted" style="text-align:center">فريقان من 10 منافسين. تفوّق على الفريقين لتربح 100 نجمة. اضغط صورتك لاختيار صورة حسابك.</p>'+banner+board+status+action+
   '<input type="file" id="chPhotoInput" accept="image/*" style="display:none" onchange="chSetPhoto(this)">'+
@@ -2158,7 +2162,7 @@ window.chCreate=function(type){
  var now=Date.now(),c;
  if(chCreatedThisCycle(type)){toast('هذا التحدي بدأ لهذه الدورة');return}
  if(type==='single'){
-  var all=POOL(),b=all[Math.floor(Math.random()*all.length)];
+  var all=POOL(),live=all.filter(function(x){return window.mjBotStudyMs(x.seed,x.tier,now-60000,now)>0}),pickFrom=live.length?live:all,b=pickFrom[Math.floor(Math.random()*pickFrom.length)];
   c={type:'single',name:'تحدي فردي',bots:[b.id]};
  }else{
   var pool=POOL(),picked=[];
@@ -2171,7 +2175,7 @@ window.chCreate=function(type){
 };
 var __prevOpenEvent=window.openEvent;
 window.openEvent=function(i){
- if(i===6)return chOpenSingle();
+ if(i===6)return chAskStart('single');
  if(i===8)return chOpenGroup();
  return __prevOpenEvent.apply(this,arguments);
 };
@@ -2206,14 +2210,14 @@ window.renderTraders=function(){
 window.renderTraders();
 window.showStudents=function(){
  var list=activeNow();
- var rows=list.slice(0,60).map(function(x){return '<div class="rankitem"><div class="face">'+x.emoji+'</div><b>'+esc3(x.name)+'</b><span class="pill">● يدرس الآن · '+x.today.toFixed(1)+' ساعة اليوم</span></div>'}).join('');
+ var rows=list.slice(0,60).map(function(x){return '<div class="rankitem"><div class="face">'+faceOf(x)+'</div><b>'+esc3(x.name)+'</b><span class="pill">● يدرس الآن · '+x.today.toFixed(1)+' ساعة اليوم</span></div>'}).join('');
  showModal('<h2>يدرسون الآن ('+list.length+')</h2><p class="muted">شوف كيف الناس تدرس الحين، وخلّ دراستك تلحقهم 💪</p>'+(rows||'<p class="muted">ما أحد يدرس الحين.</p>')+'<button class="btn" onclick="closeModal()">إغلاق</button>');
 };
 var box=document.getElementById('students');
 if(box){
  var first=activeNow().slice(0,3);
  var total=activeNow().length;
- box.innerHTML=first.map(function(x){return '<div class="student"><div class="face">'+x.emoji+'</div><b>'+esc3(x.name)+'</b><span class="pill">● يدرس</span></div>'}).join('')+
+ box.innerHTML=first.map(function(x){return '<div class="student"><div class="face">'+faceOf(x)+'</div><b>'+esc3(x.name)+'</b><span class="pill">● يدرس</span></div>'}).join('')+
   (total>3?'<div class="student" style="cursor:pointer" onclick="showStudents()"><b>+'+(total-3)+' يدرسون الآن</b></div>':'');
 }
 })();
@@ -2926,7 +2930,6 @@ function showFeed(){
 var orig=window.renderLeaders;
 window.renderLeaders=function(){
   var r=orig?orig.apply(this,arguments):undefined;
-  try{showFeed()}catch(e){}
   return r;
 };
 window.mjBotScan=scan;
